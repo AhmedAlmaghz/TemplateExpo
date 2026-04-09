@@ -1,0 +1,47 @@
+{
+  "name": "template-expo-premium",
+  "version": "0.0.1",
+  "main": "expo-router/entry",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "web": "expo start --web"
+  },
+  "dependencies": {
+    "expo": "~55.0.0",
+    "expo-router": "~55.0.11",
+    "expo-status-bar": "~2.0.1",
+    "expo-constants": "~17.0.0",
+    "expo-linking": "~7.0.0",
+    "expo-secure-store": "~14.0.0",
+    "expo-notifications": "~30.0.0",
+    "expo-device": "~7.0.0",
+    "react": "19.0.0-rc.0",
+    "react-dom": "19.0.0-rc.0",
+    "react-native": "0.77.0",
+    "react-native-safe-area-context": "5.1.0",
+    "react-native-screens": "~4.5.0",
+    "expo-sqlite": "~15.0.0",
+    "nativewind": "^5.0.0",
+    "lucide-react-native": "^0.470.0",
+    "zustand": "^5.0.0",
+    "i18next": "^24.0.0",
+    "react-i18next": "^16.0.0",
+    "@supabase/supabase-js": "^2.47.0",
+    "drizzle-orm": "^0.38.0",
+    "zod": "^3.24.0",
+    "react-hook-form": "^7.54.0",
+    "@hookform/resolvers": "^3.9.0",
+    "clsx": "^2.1.0",
+    "tailwind-merge": "^2.5.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.26.0",
+    "@types/react": "~19.0.0",
+    "typescript": "^5.7.0",
+    "tailwindcss": "^4.0.0",
+    "drizzle-kit": "^0.30.0"
+  },
+  "private": true
+}

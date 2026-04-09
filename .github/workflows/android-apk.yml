@@ -1,0 +1,58 @@
+name: Build Android APK
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 🏗 Checkout
+        uses: actions/checkout@v4
+
+      - name: ⚙️ Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: 🏗 Setup Expo & EAS
+        uses: expo/expo-github-action@v8
+        with:
+          expo-version: latest
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - name: 📦 Install dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: 🚀 Build Android APK (EAS)
+        id: build
+        run: |
+          JSON_OUTPUT=$(eas build --platform android --profile preview --non-interactive --wait --json)
+          echo "result=$JSON_OUTPUT" >> $GITHUB_OUTPUT
+
+      - name: 📥 Download APK File
+        run: |
+          APK_URL=$(echo '${{ steps.build.outputs.result }}' | jq -r '.[0].artifacts.buildUrl')
+          if [ "$APK_URL" == "null" ]; then
+            # fallback for single object response
+            APK_URL=$(echo '${{ steps.build.outputs.result }}' | jq -r '.artifacts.buildUrl')
+          fi
+          echo "Downloading from $APK_URL"
+          curl -L "$APK_URL" -o template-expo-premium.apk
+
+      - name: 📤 Upload APK to GitHub
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-release-apk
+          path: template-expo-premium.apk
+          retention-days: 7
+
+      - name: 🌟 Create Release
+        uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          files: template-expo-premium.apk
+          generate_release_notes: true
